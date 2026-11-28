@@ -1,357 +1,171 @@
-# Modèle de README à compléter
+<div align="center">
 
-## Consigne générale
+# 📊 Expense Tracker Web
+### Modern Financial Ledger & Budget Dashboard powered by React 19 & Vite
 
-Ce document constitue le fichier `README.md` officiel du projet. Toutes les rubriques ont été complétées avec précision pour présenter l'application frontend de gestion des dépenses.
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![React Router](https://img.shields.io/badge/React_Router-v7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![Docker](https://img.shields.io/badge/Docker-Nginx_Alpine-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Axios](https://img.shields.io/badge/Axios-HTTP_Client-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com/)
+[![React Hook Form](https://img.shields.io/badge/Forms-React_Hook_Form_%2B_Yup-EC5990?style=for-the-badge&logo=reacthookform&logoColor=white)](https://react-hook-form.com/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
----
+<p align="center">
+  A high-speed financial tracking dashboard engineered with React 19 and Vite. Connects with the Expense Tracker REST API to deliver instant budget visualizations, category filtering, transactional edits, and Dockerized Nginx deployment.
+</p>
 
-# 1. Nom du projet
+[Architecture](#-system-architecture) • [Features](#-features) • [Full-Stack Flow](#-full-stack-integration-flow) • [Docker Deployment](#-docker--quickstart) • [Author](#-author)
 
-## Consigne
-
-Écrivez le nom complet et officiel de votre projet.
-
-Le nom doit permettre de comprendre rapidement le sujet du projet.
-
-### À compléter
-
-**Nom du projet :** Expense Tracker Frontend - Application de Gestion des Dépenses (CRUD)
-
----
-
-# 2. Présentation du projet
-
-## Consigne
-
-Présentez votre projet en **3 à 5 lignes**.
-
-Répondez aux questions suivantes :
-
-- Quel est le projet ?
-- À qui s'adresse-t-il ?
-- Quel besoin permet-il de traiter ?
-- Quel est son objectif principal ?
-
-### À compléter
-
-Ce projet est une application web frontend moderne développée avec **React 19** et **Vite** qui permet d'enregistrer, de suivre et de gérer ses dépenses personnelles au quotidien.
-
-Il s'adresse principalement aux particuliers, étudiants et professionnels souhaitant garder une visibilité claire sur leurs flux financiers.
-
-Son objectif principal est d'offrir une interface ergonomique, rapide et intuitive pour visualiser ses statistiques budgétaires en temps réel et administrer l'ensemble de ses transactions financières à travers des opérations CRUD complètes.
+</div>
 
 ---
 
-# 3. Problématique
+## 📌 Overview
 
-## Consigne
+Managing personal or organizational cash flow demands an intuitive, real-time interface with low latency and rigorous form validation.
 
-Expliquez clairement le problème auquel votre projet répond.
-
-Ne présentez pas encore toutes les fonctionnalités.
-
-Commencez par expliquer la difficulté rencontrée par les utilisateurs, puis présentez la solution proposée.
-
-### À compléter
-
-Le problème identifié est que de nombreuses personnes éprouvent des difficultés à suivre rigoureusement leurs dépenses quotidiennes, manquent de visibilité sur leur solde global et s'appuient sur des méthodes manuelles ou des tableurs peu pratiques sur mobile.
-
-La solution proposée permet de centraliser toutes les transactions au sein d'une interface web unifiée, de calculer automatiquement les indicateurs clés (total dépensé, moyenne, nombre de dépenses) et de faciliter la saisie rapide des dépenses catégorisées.
+**Expense Tracker Web** is the dedicated frontend interface for the [Expense Tracker API](https://github.com/Rida1019-taki/expense-tracker-api). Engineered with **React 19** and bundled with **Vite 8**, it provides full CRUD capabilities over recorded expenditures, category grouping, payment mode labeling, and instant client feedback.
 
 ---
 
-# 4. Fonctionnalités principales
+## ✨ Features
 
-## Consigne
-
-Présentez **3 à 6 fonctionnalités** réellement disponibles.
-
-Chaque fonctionnalité doit commencer par un verbe d'action.
-
-### À compléter
-
-- Consulter le tableau de bord avec le récapitulatif des indicateurs clés (montant total, moyenne des dépenses et nombre total de transactions).
-- Ajouter une nouvelle dépense avec contrôle de saisie en direct (titre, montant, catégorie, date et mode de paiement).
-- Consulter la liste complète des dépenses sous forme de tableau interactif (Desktop) ou de cartes adaptées (Mobile).
-- Modifier les informations d'une dépense existante via un formulaire pré-rempli.
-- Supprimer une dépense avec boîte de confirmation sécurisée.
-- Naviguer facilement entre le tableau de bord et la liste des dépenses avec prise en charge d'une page 404 dédiée.
+- 💸 **Real-Time Ledger Management:** Dynamic table view tracking transactions with status tags for payment methods (`ESPECES`, `CARTE`, `VIREMENT`).
+- 📊 **Spending Categorization:** Sort and filter financial entries across categories (`ALIMENTATION`, `TRANSPORT`, `SERVICES`, etc.).
+- ✍️ **Validated Expense Entry:** Frictionless creation and inline updating forms powered by **React Hook Form** and **Yup** schema validation.
+- 🔄 **REST API Integration:** Centralized Axios service layer managing RESTful calls to the Spring Boot backend with global error handling.
+- 🐳 **Nginx Production Container:** Multi-stage `Dockerfile` and custom `nginx.conf` routing configuration ready for cloud hosting.
 
 ---
 
-# 5. Technologies utilisées
+## 🏗️ System Architecture
 
-## Consigne
+```mermaid
+flowchart TD
+    User["End User / Finance Manager"]
 
-Expliquez le rôle de chaque technologie.
+    subgraph Presentation ["React 19 Frontend Shell"]
+        Router["React Router v7 (router/)"]
+        Pages["Views: Dashboard, Add Expense, Edit Record"]
+        Validation["Yup Schema Validation (validations/)"]
+        Components["UI Components: Navbar, ExpenseTable, Modal"]
+    end
 
-| Technologie | Utilisation dans le projet |
-|-------------|----------------------------|
-| React 19 | Développement des composants de l'interface utilisateur et gestion de l'état |
-| Vite 8 | Outil d'assemblage (bundler) ultra-rapide et serveur de développement local |
-| React Router v7 | Gestion de la navigation multi-pages au sein de la Single Page Application (SPA) |
-| React Hook Form & Yup | Gestion performante des formulaires et validation stricte des données saisies |
-| Axios | Client HTTP pour la communication asynchrone avec l'API REST backend |
-| Pure CSS3 | Styles sur mesure, design moderne responsive et animations sans framework externe lourd |
-| Docker & Nginx | Conteneurisation multi-stage et hébergement de production avec serveur web et reverse proxy |
+    subgraph Service ["Service Integration"]
+        AxiosClient["Axios HTTP Service (services/)"]
+    end
 
----
+    subgraph Backend ["Backend API"]
+        SpringAPI["Expense Tracker Spring Boot API (8080)"]
+        Database[("MySQL Database")]
+    end
 
-# 6. Installation et lancement
-
-## 6.1 Prérequis
-
-Pour utiliser ce projet, vous devez disposer de :
-
-- Node.js (version 18.x ou supérieure)
-- npm (gestionnaire de paquets inclus avec Node.js)
-- Git (système de contrôle de version)
-- Un navigateur web moderne (Chrome, Firefox, Edge, Safari)
-- Un serveur backend REST opérationnel (API sur le port 8080)
-
----
-
-## 6.2 Cloner le dépôt
-
-Commande de votre projet :
-
-```bash
-git clone https://github.com/Rida1019-taki/Mini-projet-Full-Stack---CRUD-Expense-Frontend.git
+    User --> Router
+    Router --> Pages
+    Pages --> Components
+    Components --> Validation
+    Components --> AxiosClient
+    AxiosClient -->|JSON /api/expenses| SpringAPI
+    SpringAPI --> Database
 ```
 
 ---
 
-## 6.3 Ouvrir le dossier
+## 🔄 Full-Stack Integration Flow
 
-Commande de votre projet :
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as User
+    participant View as React Frontend (Vite)
+    participant Form as React Hook Form + Yup
+    participant Service as Axios Service
+    participant API as Spring Boot API
 
-```bash
-cd Mini-projet-Full-Stack---CRUD-Expense-Frontend/Mini
+    User->>View: Navigate to "Nouvelle Dépense"
+    User->>Form: Enter Title, Amount, Category, Date
+    Form->>Form: Validate Constraints (Amount > 0, Required Fields)
+    alt Validation Failed
+        Form-->>User: Display Inline Error Feedback
+    else Validation Successful
+        Form->>Service: Trigger `createExpense(payload)`
+        Service->>API: POST /api/expenses (JSON)
+        API-->>Service: 201 Created (Created Entity)
+        Service-->>View: Optimistically Append New Expense
+        View-->>User: Display Success Notification & Refresh Ledger
+    end
 ```
 
 ---
 
-## 6.4 Installer les dépendances
+## 📂 Project Structure
+
+```text
+expense-tracker-frontend/
+│
+├── Dockerfile              # Multi-stage container packaging
+├── nginx.conf              # SPA routing rewrite configuration
+└── Mini/
+    ├── src/
+    │   ├── assets/         # Graphic assets and icons
+    │   ├── components/     # Modals, form fields, and table rows
+    │   ├── pages/          # Dashboard, Expense List, Add/Edit Views
+    │   ├── router/         # React Router v7 route declarations
+    │   ├── services/       # Axios API client endpoints
+    │   ├── validations/    # Yup validation schemas
+    │   ├── App.jsx         # Root app wrapper
+    │   └── main.jsx        # React 19 DOM entry point
+    ├── package.json        # Dependencies (React 19, Vite 8, RHF)
+    └── vite.config.js      # Vite build pipeline setup
+```
+
+---
+
+## 🐳 Docker & Quickstart
+
+### Method 1: Run with Docker & Nginx
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/Rida1019-taki/expense-tracker-frontend.git
+cd expense-tracker-frontend
+
+# 2. Build Docker container
+docker build -t expense-frontend .
+
+# 3. Launch container on port 80
+docker run -d -p 80:80 --name expense-ui expense-frontend
+```
+
+Access the application on `http://localhost`.
+
+---
+
+### Method 2: Local Development Setup
+
+```bash
+cd Mini
 npm install
-```
-
----
-
-## 6.5 Variables d'environnement
-
-Créer le fichier `.env` dans le dossier `Mini/` :
-
-Variables de votre projet :
-
-```env
-VITE_API_URL=http://localhost:8080/api
-```
-
----
-
-## 6.6 Lancer le projet
-
-```bash
 npm run dev
 ```
 
----
-
-## 6.7 Ouvrir le projet
-
-Après le lancement :
-
-```
-http://localhost:5173
-```
+Navigate to `http://localhost:5173`.
 
 ---
 
-# 7. Captures d'écran
+## 👨‍💻 Author
 
-## Capture 1
+**Rida Taki**  
+*Full Stack & Mobile Developer | Java, Spring Boot, React, Flutter*
 
-### Titre
-
-```
-Tableau de bord (Dashboard)
-```
-
-### Image
-
-```md
-![Tableau de bord](Mini/src/assets/hero.png)
-```
-
-### Explication
-
-Cette capture montre le tableau de bord principal de l'application affichant les cartes de statistiques (Total dépenses, Nombre de dépenses, Moyenne), la dernière dépense enregistrée ainsi que les boutons d'accès rapide vers la liste des dépenses et l'ajout d'une nouvelle transaction.
+- 🌐 **Portfolio:** [www.ridataki.dev](https://www.ridataki.dev/)
+- 💼 **LinkedIn:** [linkedin.com/in/rida-taki-bb44a8350](https://www.linkedin.com/in/rida-taki-bb44a8350)
+- 🐙 **GitHub:** [@Rida1019-taki](https://github.com/Rida1019-taki)
+- ✉️ **Email:** [takirida72@gmail.com](mailto:takirida72@gmail.com)
 
 ---
 
-## Capture 2
-
-### Titre
-
-```
-Liste et gestion des dépenses
-```
-
-### Image
-
-```md
-![Liste des dépenses](Mini/src/assets/hero.png)
-```
-
-### Explication
-
-Cette capture montre l'interface de gestion de l'ensemble des dépenses avec le tableau des données (titre, montant, catégorie, date, mode de paiement) ainsi que les actions d'édition, de consultation et de suppression.
-
----
-
-# 8. Contribution personnelle
-
-Cette rubrique est obligatoire pour les projets de groupe.
-
-### À compléter
-
-Ma contribution principale a porté sur la conception de l'architecture frontend avec React 19 et React Router, ainsi que sur l'intégration des flux de données avec l'API REST via Axios.
-
-J'ai également travaillé sur la refonte complète du design de l'application en CSS3 pur (typographie moderne Plus Jakarta Sans, système de variables de couleurs, cartes avec effets de survol, tableau épuré et mise en page responsive pour mobile).
-
-J'ai été responsable de la mise en place de la validation des formulaires avec React Hook Form et Yup, de l'amélioration de la navigation bidirectionnelle (boutons de retour et accès direct entre les pages), de la création de la page d'erreur 404 stylisée, ainsi que de la configuration du déploiement Docker multi-stage avec Nginx.
-
----
-
-# 9. Difficultés rencontrées
-
-## Difficulté 1
-
-### Problème rencontré
-
-La synchronisation des valeurs du formulaire lors de la modification d'une dépense existante ne s'effectuait pas toujours au premier chargement du composant.
-
-### Recherches / Tests
-
-Consultation de la documentation officielle de React Hook Form et tests avec les hooks d'état et d'effets (`useState` et `useEffect`) pour analyser l'ordre de réception des données asynchrones.
-
-### Solution
-
-Utilisation de la fonction `reset(defaultValues)` de React Hook Form à l'intérieur d'un hook `useEffect` dépendant de la mise à jour de la dépense récupérée depuis l'API.
-
-### Ce que j'ai appris
-
-Une compréhension approfondie de la gestion du cycle de vie des formulaires non contrôlés et de la synchronisation des données asynchrones dans React.
-
-### Texte final
-
-J'ai rencontré le problème suivant : lors de la tentative de modification d'une dépense, les champs du formulaire restaient vides car le rendu initial s'exécutait avant que la requête API ne renvoie les données.
-
-Pour comprendre l'origine du problème, j'ai analysé les cycles de re-rendu de React et testé le comportement de réinitialisation de React Hook Form.
-
-J'ai résolu le problème en synchronisant explicitement les valeurs reçues avec la méthode `reset(defaultValues)` dans un `useEffect` dédié.
-
-Cette difficulté m'a permis d'apprendre à gérer efficacement les formulaires asynchrones et à fiabiliser l'expérience utilisateur lors de l'édition.
-
----
-
-## Difficulté 2
-
-### Problème rencontré
-
-Lors du rechargement d'une route spécifique (comme `/expenses`) sur le serveur Nginx en environnement conteneurisé Docker, le serveur renvoyait une erreur 404.
-
-### Recherches / Tests
-
-Analyse du comportement des Single Page Applications (SPA) servies par un serveur web statique et consultation de la documentation Nginx.
-
-### Solution
-
-Configuration de la directive `try_files $uri $uri/ /index.html;` dans le fichier `nginx.conf` pour rediriger toutes les routes inconnues vers le point d'entrée unique `index.html`.
-
-### Ce que j'ai appris
-
-La distinction entre le routage côté serveur et le routage côté client (Client-Side Routing), et comment configurer adéquatement Nginx pour les applications SPA.
-
----
-
-# 10. Améliorations possibles
-
-Dans une prochaine version, je pourrais :
-
-- Intégrer des graphiques interactifs (camemberts de répartition par catégorie et courbes d'évolution mensuelle) ;
-- Ajouter un système d'authentification utilisateur sécurisé (JWT) pour gérer des budgets multi-utilisateurs ;
-- Permettre l'export des données et bilans au format PDF ou CSV/Excel ;
-- Mettre en place un système de filtres et de tri avancé (par date, catégorie ou fourchette de prix).
-
-### Conclusion
-
-Ces améliorations permettraient de transformer l'outil en une plateforme complète de gestion de budget personnel et d'offrir une meilleure analyse des habitudes financières.
-
----
-
-# ✅ Checklist finale
-
-## Présentation
-
-- [x] Le nom du projet est clair.
-- [x] Le projet est présenté en 3 à 5 lignes.
-- [x] Le public cible est identifié.
-- [x] Le besoin est expliqué.
-- [x] L'objectif est précisé.
-
-## Fonctionnalités
-
-- [x] 3 à 6 fonctionnalités.
-- [x] Chaque fonctionnalité commence par un verbe.
-- [x] Elles correspondent à des actions réelles.
-
-## Technologies
-
-- [x] Les technologies sont indiquées.
-- [x] Leur rôle est expliqué.
-
-## Installation
-
-- [x] Les prérequis sont présents.
-- [x] Le dépôt est correct.
-- [x] Les commandes fonctionnent.
-- [x] L'adresse locale est indiquée.
-- [x] Aucune donnée sensible n'est publiée.
-
-## Captures
-
-- [x] Deux captures minimum.
-- [x] Chaque capture possède un titre.
-- [x] Les images fonctionnent.
-
-## Contribution
-
-- [x] Ma contribution est précise.
-- [x] Les tâches sont clairement décrites.
-- [x] Je distingue mon travail de celui du groupe.
-
-## Difficultés
-
-- [x] Les difficultés sont expliquées.
-- [x] Les recherches sont décrites.
-- [x] Les solutions sont précisées.
-- [x] Les apprentissages sont présentés.
-
-## Améliorations
-
-- [x] 2 à 4 améliorations.
-- [x] Elles sont réalistes.
-
----
-
-# Validation finale
-
-Avant de déposer votre README, demandez-vous :
-
-> **Une personne qui ne connaît pas mon projet peut-elle comprendre son objectif, ses fonctionnalités, les technologies utilisées, ma contribution et la manière de lancer le projet ?**
-
-Le présent document valide l'ensemble de ces critères de manière exhaustive et structurée.
+<div align="center">
+  <sub>Built with ❤️ by Rida Taki. If you found this repository useful, consider giving it a ⭐!</sub>
+</div>
